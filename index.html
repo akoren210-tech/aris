@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clash Royale RTS Prototype - Custom Engine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+    #game-container {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    #game-canvas {
+      flex: 1;
+      background: linear-gradient(180deg, #2a3f5f 0%, #1a2a3f 100%);
+      display: block;
+    }
+    #ui-panel {
+      height: 120px;
+      background: rgba(0, 0, 0, 0.8);
+      border-top: 2px solid #444;
+      display: flex;
+      align-items: center;
+      padding: 10px 20px;
+      gap: 20px;
+      color: white;
+    }
+    .ui-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .resource-display {
+      font-size: 18px;
+      font-weight: bold;
+      min-width: 120px;
+    }
+    .unit-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .unit-btn {
+      padding: 8px 16px;
+      background: #3a5f8f;
+      border: 2px solid #5a7faf;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+    .unit-btn:hover:not(:disabled) {
+      background: #4a7faf;
+      border-color: #7a9fcf;
+    }
+    .unit-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .unit-btn.selected {
+      background: #5a8fcf;
+      border-color: #ffaa00;
+      box-shadow: 0 0 10px #ffaa00;
+    }
+    #info-text {
+      font-size: 12px;
+      color: #aaa;
+      margin-left: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="ui-panel">
+      <div class="ui-section">
+        <div class="resource-display">
+          <span id="mana-value">0</span> / <span id="mana-max">10</span> Mana
+        </div>
+      </div>
+      <div class="ui-section unit-buttons">
+        <button class="unit-btn" id="spawn-tank">Tank (5 Mana)</button>
+        <button class="unit-btn" id="spawn-skirmisher">Skirmisher (3 Mana)</button>
+      </div>
+      <div id="info-text">Click on a unit to select it • FPS: <span id="fps">0</span></div>
+    </div>
+  </div>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+</html>
